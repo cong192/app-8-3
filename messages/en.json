@@ -1,5 +1,34 @@
 {
+    "error": {
+        "title": "An error occurred",
+        "description": "Sorry, something went wrong. Please try again later.",
+        "backHome": "Back to Home"
+    },
+    "403": {
+        "title": "403 - Forbidden",
+        "forbiddenDescription": "You do not have permission to access this resource.",
+        "backHome": "Back to Home"
+    },
+    "404": {
+        "title": "404 - Not Found",
+        "notFoundDescription": "The page you are looking for does not exist.",
+        "backHome": "Back to Home"
+    },
     "HomePage": {
         "title": "Hello world!"
+    },
+    "Login": {
+        "title": "SMART TOUR",
+        "subtitle": "Sign in to start your session",
+        "username": "Username",
+        "password": "Password",
+        "rememberMe": "Remember me",
+        "forgotPassword": "Forgot password?",
+        "loginButton": "Sign in",
+        "noAccount": "Don't have an account?",
+        "signUpNow": "Sign up now!",
+        "loadingButton": "Login...",
+        "messageFail": "Login failed. Check your username and password and try again",
+        "messageSuccess": "Login success"
     }
 }

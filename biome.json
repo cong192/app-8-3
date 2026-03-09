@@ -1,56 +1,71 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.4.5/schema.json",
+	// Cấu hình hệ thống quản lý phiên bản (Git)
 	"vcs": {
-		"enabled": true,
-		"clientKind": "git",
-		"useIgnoreFile": true
+		"enabled": true, // Bật tính năng nhận diện Git
+		"clientKind": "git", // Xác định loại client là git
+		"useIgnoreFile": true // Tự động bỏ qua các file trong .gitignore
 	},
 	"files": {
-		"ignoreUnknown": false
+		"ignoreUnknown": false // Không bỏ qua các định dạng file lạ
 	},
+	// Cấu hình định dạng mã nguồn (Formatter)
 	"formatter": {
-		"enabled": true,
-		"indentStyle": "tab"
+		"enabled": true, // Bật trình định dạng code
+		"indentStyle": "tab" // Sử dụng phím Tab để thụt đầu dòng (theo sở thích của bạn)
 	},
+	// Cấu hình bộ kiểm tra lỗi (Linter)
 	"linter": {
-		"enabled": true,
+		"enabled": true, // Bật bộ kiểm tra lỗi
 		"rules": {
-			"recommended": true,
+			"recommended": true, // Sử dụng các quy tắc được khuyến nghị mặc định
 			"a11y": {
-				"useFocusableInteractive": "off",
-				"useSemanticElements": "off",
-				"useAriaPropsForRole": "off",
-				"noRedundantRoles": "off"
+				"useFocusableInteractive": "off", // Tắt bắt lỗi thuộc tính focus cho phần tử tương tác
+				"useSemanticElements": "off", // Tắt bắt lỗi bắt buộc dùng thẻ HTML semantic (nav, main,...)
+				"useAriaPropsForRole": "off", // Tắt kiểm tra thuộc tính ARIA cho vai trò của thẻ
+				"noRedundantRoles": "off" // Tắt cảnh báo về các vai trò HTML bị thừa
 			},
 			"correctness": {
-				"useExhaustiveDependencies": "off"
+				"useExhaustiveDependencies": "off", // Tắt bắt lỗi thiếu dependency trong useEffect (React)
+				"noUnusedImports": "off", // Cho phép giữ các import không sử dụng (như React)
+				"noUnusedVariables": "off", // Cho phép giữ các biến đã khai báo nhưng chưa dùng
+				"noUnusedFunctionParameters": "off" // Cho phép tham số hàm không dùng (quan trọng cho Middleware)
 			},
 			"suspicious": {
-				"noArrayIndexKey": "off",
-				"noDocumentCookie": "off"
+				"noArrayIndexKey": "off", // Cho phép dùng Index của mảng làm Key cho React
+				"noDocumentCookie": "off", // Cho phép thao tác trực tiếp với document.cookie
+				"noExplicitAny": "off", // Chấp nhận kiểu dữ liệu 'any' (quan trọng cho Base Service)
+				"noShadowRestrictedNames": "off", // Cho phép đặt tên hàm trùng tên hệ thống (như hàm Error)
+				"noGlobalIsNan": "off" // Cho phép dùng isNaN() thay vì Number.isNaN()
+			},
+			"style": {
+				"useTemplate": "off" // Cho phép cộng chuỗi bằng dấu '+' thay vì ép dùng dấu huyền (`)
+			},
+			"complexity": {
+				"useOptionalChain": "off" // Cho phép dùng logic 'a && a.b' thay vì bắt buộc 'a?.b'
 			},
 			"security": {
-				"noDangerouslySetInnerHtml": "off"
+				"noDangerouslySetInnerHtml": "off" // Cho phép dùng dangerouslySetInnerHTML (thường dùng cho i18n/CMS)
 			}
 		}
 	},
 	"javascript": {
 		"formatter": {
-			"quoteStyle": "double",
-			"jsxQuoteStyle": "double"
+			"quoteStyle": "double", // Luôn sử dụng dấu ngoặc kép cho chuỗi
+			"jsxQuoteStyle": "double" // Luôn sử dụng dấu ngoặc kép cho thuộc tính JSX
 		}
 	},
 	"assist": {
 		"enabled": true,
 		"actions": {
 			"source": {
-				"organizeImports": "on"
+				"organizeImports": "on" // Tự động sắp xếp lại các dòng import khi lưu file
 			}
 		}
 	},
 	"css": {
 		"parser": {
-			"tailwindDirectives": true
+			"tailwindDirectives": true // Cho phép sử dụng các từ khóa của Tailwind (@tailwind, @apply)
 		}
 	}
 }
